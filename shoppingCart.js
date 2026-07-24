@@ -1,17 +1,41 @@
 // Shopping Cart Data
 
-const itemShopping = {
-    name: "Foundation",
-    price: 12,
-    quantity: 8
-};
+const itemShopping = [
+    {
+        item: {  
+            name: "Foundation",
+            price: 12,
+            quantity: 8
+        },
+        discount: 10,
+        tax: 8
+    },
 
-const discount = 10;
-const tax = 8;
+    {
+        item: {
+            name: "Concealer",
+            price: 20,
+            quantity: 5
+        },
+        discount: 0,
+        tax: 10
+    },
+
+    {
+        item: {
+            name: "Lipstick",
+            price: -10,
+            quantity: 100
+        },
+        discount: 5,
+        tax: 8
+    }
+];
+
 
 function validateItems(itemShopping) {
     if (typeof itemShopping.name !== "string") throw new Error("Nhap sai ten");
-    if (typeof itemShopping.price !== "number") throw new ErrorEvent("Nhap sai gia tien");
+    if (typeof itemShopping.price !== "number") throw new Error("Nhap sai gia tien");
     
     if (itemShopping.price < 0) throw new Error("Gia tien phai lon hon 0");
     
@@ -27,7 +51,7 @@ function validateRate(rate, name) {
 
 }
 
-function caculation(itemShopping, discount, rate) {
+function calculation(itemShopping, discount, tax) {
     validateItems(itemShopping);
     validateRate(discount,"Discount");
     validateRate(tax, "Tax");
@@ -47,6 +71,18 @@ function caculation(itemShopping, discount, rate) {
 
 }
 
-const result = caculation(itemShopping,discount,tax);
+itemShopping.forEach((scenario, index) => {
+    console.log(`\n Kich ban ${index + 1}`);
 
-console.log(result);
+    try {
+        const result = calculation(
+            scenario.item,
+            scenario.discount,
+            scenario.tax
+        );
+
+        console.log(result);
+    } catch (error) {
+        console.log("Error:", error.message);
+    }
+});
