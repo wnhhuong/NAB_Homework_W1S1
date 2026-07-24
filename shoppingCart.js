@@ -27,8 +27,26 @@ function validateRate(rate, name) {
 
 }
 
-validateItems(itemShopping);
-validateRate(discount,"Discount");
-validateRate(tax, "Tax");
+function caculation(itemShopping, discount, rate) {
+    validateItems(itemShopping);
+    validateRate(discount,"Discount");
+    validateRate(tax, "Tax");
 
-console.log("Validation OK");
+    const giaTienBanDau = itemShopping.price*itemShopping.quantity;
+    const giamGia = giaTienBanDau * discount/100;
+    const giaSauGiam = giaTienBanDau - giamGia;
+    const giaThue = giaSauGiam * tax/100;
+    const tongTien = giaSauGiam + giaThue;
+
+    return {
+        giaTienBanDau,
+        giamGia,
+        giaThue,
+        tongTien
+    };
+
+}
+
+const result = caculation(itemShopping,discount,tax);
+
+console.log(result);
