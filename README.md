@@ -2,7 +2,7 @@
 
 ## Description
 
-A JavaScript shopping cart program with:
+This is a JavaScript shopping cart program with:
 
 - Input validation
 - Discount calculation
